@@ -29,6 +29,10 @@ cargo build --release
 
 The binary lands at `target/release/degenview` (`degenview.exe` on Windows).
 
+On Windows, double-clicking `run-windows.bat` in the repository root builds and runs the app with
+`cargo run --release`; it tells you where to get Rust if it is not installed and keeps the window
+open when something fails.
+
 Run the tests with `cargo test`. The Pine corpus test is slow, so it sits behind a feature:
 `cargo test --features corpus`.
 
