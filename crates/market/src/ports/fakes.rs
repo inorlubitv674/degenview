@@ -121,9 +121,11 @@ impl Clock for FixedClock {
 pub struct FakeCredentials {
     alpaca: Mutex<Option<(String, String)>>,
     oanda: Mutex<Option<OandaCredentials>>,
+    pypsx: Mutex<Option<(String, String)>>,
     cmc: Mutex<Option<String>>,
     alpaca_lookups: AtomicUsize,
     oanda_lookups: AtomicUsize,
+    pypsx_lookups: AtomicUsize,
     cmc_lookups: AtomicUsize,
 }
 
@@ -136,6 +138,10 @@ impl FakeCredentials {
         *lock(&self.oanda) = Some(login);
     }
 
+    pub fn save_pypsx(&self, key_id: &str, secret_key: &str) {
+        *lock(&self.pypsx) = Some((key_id.to_owned(), secret_key.to_owned()));
+    }
+
     pub fn save_cmc(&self, key: &str) {
         *lock(&self.cmc) = Some(key.to_owned());
     }
@@ -146,6 +152,10 @@ impl FakeCredentials {
 
     pub fn oanda_lookups(&self) -> usize {
         self.oanda_lookups.load(Ordering::SeqCst)
+    }
+
+    pub fn pypsx_lookups(&self) -> usize {
+        self.pypsx_lookups.load(Ordering::SeqCst)
     }
 
     pub fn cmc_lookups(&self) -> usize {
@@ -162,6 +172,11 @@ impl Credentials for FakeCredentials {
     fn oanda(&self) -> Option<OandaCredentials> {
         self.oanda_lookups.fetch_add(1, Ordering::SeqCst);
         lock(&self.oanda).clone()
+    }
+
+    fn pypsx(&self) -> Option<(String, String)> {
+        self.pypsx_lookups.fetch_add(1, Ordering::SeqCst);
+        lock(&self.pypsx).clone()
     }
 
     fn cmc(&self) -> Option<String> {

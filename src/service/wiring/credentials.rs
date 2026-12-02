@@ -1,5 +1,6 @@
 use crate::service::keychain::api_keys::{
     self, AlpacaCredentialsStore, CoinMarketCapKeyStore, OandaCredentialsStore,
+    PypsxCredentialsStore,
 };
 use degenview_market::ports::credentials::Credentials;
 use degenview_market_core::market::oanda::OandaCredentials;
@@ -10,6 +11,7 @@ use degenview_market_core::market::oanda::OandaCredentials;
 pub struct KeychainCredentials<'a> {
     alpaca: &'a AlpacaCredentialsStore,
     oanda: &'a OandaCredentialsStore,
+    pypsx: &'a PypsxCredentialsStore,
     cmc: &'a CoinMarketCapKeyStore,
     env: fn(&str) -> Option<String>,
 }
@@ -20,6 +22,7 @@ impl KeychainCredentials<'static> {
         Self::over(
             AlpacaCredentialsStore::shared(),
             OandaCredentialsStore::shared(),
+            PypsxCredentialsStore::shared(),
             CoinMarketCapKeyStore::shared(),
             |name| std::env::var(name).ok(),
         )
@@ -30,12 +33,14 @@ impl<'a> KeychainCredentials<'a> {
     pub fn over(
         alpaca: &'a AlpacaCredentialsStore,
         oanda: &'a OandaCredentialsStore,
+        pypsx: &'a PypsxCredentialsStore,
         cmc: &'a CoinMarketCapKeyStore,
         env: fn(&str) -> Option<String>,
     ) -> Self {
         Self {
             alpaca,
             oanda,
+            pypsx,
             cmc,
             env,
         }
@@ -49,6 +54,10 @@ impl Credentials for KeychainCredentials<'_> {
 
     fn oanda(&self) -> Option<OandaCredentials> {
         api_keys::oanda_credentials_with(self.oanda, &self.env)
+    }
+
+    fn pypsx(&self) -> Option<(String, String)> {
+        api_keys::pypsx_credentials_with(self.pypsx, &self.env)
     }
 
     fn cmc(&self) -> Option<String> {

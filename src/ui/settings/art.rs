@@ -28,6 +28,7 @@ pub fn paint(ui: &Ui, rect: Rect, section: SettingsSection) {
         SettingsSection::PineStudio => art.pine_studio(),
         SettingsSection::Alpaca => art.alpaca(),
         SettingsSection::Oanda => art.oanda(),
+        SettingsSection::Pypsx => art.pypsx(),
         SettingsSection::Brokers => art.brokers(),
         SettingsSection::CoinMarketCap => art.coinmarketcap(),
         SettingsSection::SecEdgar => art.sec_edgar(),
@@ -304,6 +305,43 @@ impl Art<'_> {
         );
         let dot = centre + vec2(0.0, -15.0);
         self.painter.circle_filled(dot, 3.2, self.tint);
+    }
+
+    /// A rising index line with its marker, and a star in the corner chip.
+    fn pypsx(&self) {
+        let card = self.scene();
+        let base = card.bottom() - 9.0;
+        let steps = [
+            (9.0, 12.0),
+            (19.0, 16.0),
+            (29.0, 13.0),
+            (39.0, 22.0),
+            (49.0, 30.0),
+        ];
+        for pair in 0..steps.len() - 1 {
+            let (x0, y0) = steps[pair];
+            let (x1, y1) = steps[pair + 1];
+            self.painter.line_segment(
+                [
+                    pos2(card.left() + x0, base - y0),
+                    pos2(card.left() + x1, base - y1),
+                ],
+                Stroke::new(1.8, self.tint),
+            );
+        }
+        let (tip_x, tip_y) = steps[steps.len() - 1];
+        let tip = pos2(card.left() + tip_x, base - tip_y);
+        self.painter.circle_filled(tip, 2.6, self.tint);
+        self.painter.circle_filled(tip, 1.1, Color32::WHITE);
+        // The closing tick on the baseline.
+        self.painter.hline(
+            card.left() + 8.0..=card.right() - 8.0,
+            base,
+            Stroke::new(1.1, ghost()),
+        );
+        let chip = Rect::from_min_size(card.left_top() + vec2(-7.0, -5.0), vec2(30.0, 12.0));
+        self.chip(chip);
+        self.glyph(Icon::StarFill, chip.center(), 8.0, Color32::WHITE);
     }
 
     /// A prompt, the change it asked for as a diff, and sparkles.

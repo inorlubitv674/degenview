@@ -143,6 +143,7 @@ pub enum McpSource {
     Dexscreener,
     Alpaca,
     Oanda,
+    Pypsx,
 }
 
 impl McpSource {
@@ -160,6 +161,7 @@ impl McpSource {
             Self::Dexscreener => DataSource::DexScreener,
             Self::Alpaca => DataSource::Alpaca,
             Self::Oanda => DataSource::Oanda,
+            Self::Pypsx => DataSource::Pypsx,
         }
     }
 }
@@ -401,6 +403,13 @@ pub(super) async fn alpaca_configured() -> bool {
 /// [`api_keys::oanda_configured`](crate::service::keychain::api_keys::oanda_configured), likewise.
 pub(super) async fn oanda_configured() -> bool {
     tokio::task::spawn_blocking(crate::service::keychain::api_keys::oanda_configured)
+        .await
+        .unwrap_or(false)
+}
+
+/// [`api_keys::pypsx_configured`](crate::service::keychain::api_keys::pypsx_configured), likewise.
+pub(super) async fn pypsx_configured() -> bool {
+    tokio::task::spawn_blocking(crate::service::keychain::api_keys::pypsx_configured)
         .await
         .unwrap_or(false)
 }

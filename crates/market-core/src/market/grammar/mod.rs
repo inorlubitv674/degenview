@@ -24,6 +24,7 @@ mod kraken;
 mod mexc;
 mod oanda;
 mod okx;
+mod pypsx;
 #[cfg(test)]
 mod pinned;
 mod polymarket;
@@ -118,6 +119,7 @@ pub fn of(source: DataSource) -> &'static dyn SymbolGrammar {
         DataSource::Mexc => &mexc::Grammar,
         DataSource::Oanda => &oanda::Grammar,
         DataSource::Okx => &okx::Grammar,
+        DataSource::Pypsx => &pypsx::Grammar,
         DataSource::Polymarket => &polymarket::Grammar,
     }
 }

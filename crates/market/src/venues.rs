@@ -15,6 +15,7 @@ use super::mexc::Mexc;
 use super::oanda::Oanda;
 use super::okx::Okx;
 use super::polymarket::Polymarket;
+use super::pypsx::Pypsx;
 use super::ports::context::MarketContext;
 use super::venue::Venue;
 use super::venue::exchange::ExchangeVenue;
@@ -37,6 +38,7 @@ pub struct Venues {
     pub oanda: Oanda,
     pub okx: Okx,
     pub polymarket: Polymarket,
+    pub pypsx: Pypsx,
 }
 
 impl Venues {
@@ -59,6 +61,7 @@ impl Venues {
             oanda: Oanda::new(context),
             okx: Okx::new(context),
             polymarket: Polymarket::new(context),
+            pypsx: Pypsx::new(context),
         }
     }
 
@@ -94,6 +97,7 @@ impl Venues {
             DataSource::Oanda => &self.oanda,
             DataSource::Okx => &self.okx,
             DataSource::Polymarket => &self.polymarket,
+            DataSource::Pypsx => &self.pypsx,
         }
     }
 }

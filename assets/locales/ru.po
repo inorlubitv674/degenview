@@ -954,8 +954,8 @@ msgid "Add your Alpaca API key in Settings to see stock quotes"
 msgstr "Укажите ваш API-ключ Alpaca в Настройках, чтобы видеть котировки акций"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Add your Alpaca API keys in Settings."
-msgstr "Укажите ваши API-ключи Alpaca в Настройках."
+msgid "Add your Alpaca or PYPSX API keys in Settings."
+msgstr "Укажите ваши API-ключи Alpaca или PYPSX в Настройках."
 
 #: src/service/snapshot/providers/imgbb.rs
 msgid "Add your ImgBB API key in Settings ▸ Snapshots to share."
@@ -13916,8 +13916,8 @@ msgid "Search Failed"
 msgstr "Ошибка поиска"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Search US stocks and ETFs, e.g. AAPL, Tesla"
-msgstr "Поиск акций США и ETF, напр. AAPL, Tesla"
+msgid "Search stocks and ETFs, e.g. AAPL, Tesla, OGDC"
+msgstr "Поиск акций и ETF, напр. AAPL, Tesla, OGDC"
 
 #: src/ui/workspace/empty_state/mod.rs
 msgid "Search a market, or pick up where you left off."
@@ -15159,8 +15159,8 @@ msgid "Stocks could not be searched"
 msgstr "Не удалось выполнить поиск акций"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Stocks need Alpaca market data"
-msgstr "Для акций требуются рыночные данные Alpaca"
+msgid "Stocks need market data keys"
+msgstr "Для акций нужны ключи рыночных данных"
 
 #: src/ui/chart/symbol_picker/mod.rs
 msgid "Stocks need an Alpaca key"
@@ -23702,3 +23702,51 @@ msgstr "PAPER-ордер по {symbol} отменён: цены указаны �
 #: src/model/paper/note.rs
 msgid "PAPER position of {quantity} {symbol} removed with no profit or loss: it is priced in {quote}, which a {currency} account cannot book"
 msgstr "PAPER-позиция {quantity} {symbol} удалена без прибыли и убытка: цены указаны в {quote}, а счёт в {currency} не может их учесть"
+
+#: src/service/provider_message.rs
+msgid "Add your PYPSX API key in Settings to see stock quotes"
+msgstr "Укажите ваш API-ключ PYPSX в Настройках, чтобы видеть котировки акций"
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Add your PYPSX paper API keys to search and chart Pakistan stocks."
+msgstr "Укажите ваши бумажные API-ключи PYPSX, чтобы искать и строить графики пакистанских акций."
+
+#: src/ui/settings/window.rs
+msgid "Connect PYPSX to chart Pakistan stocks in DegenView."
+msgstr "Подключите PYPSX, чтобы строить графики пакистанских акций в DegenView."
+
+#: src/ui/settings/api_keys.rs
+msgid "Copy both values here. PYPSX only shows the secret once."
+msgstr "Скопируйте оба значения сюда. PYPSX показывает секрет только один раз."
+
+#: src/ui/settings/api_keys.rs
+msgid "Create a PYPSX account and enable paper trading."
+msgstr "Создайте аккаунт PYPSX и включите бумажную торговлю."
+
+#: src/ui/settings/api_keys.rs
+msgid "Keys removed. PYPSX charts need keys to load."
+msgstr "Ключи удалены. Для загрузки графиков PYPSX нужны ключи."
+
+#: src/ui/settings/api_keys.rs
+msgid "Open PYPSX"
+msgstr "Открыть PYPSX"
+
+#: src/ui/settings/api_keys.rs
+msgid "Open the API keys section and generate a paper key pair."
+msgstr "Откройте раздел API-ключей и создайте пару бумажных ключей."
+
+#: src/service/provider_message.rs
+msgid "PYPSX refused your API key. Check it in Settings"
+msgstr "PYPSX отклонил ваш API-ключ. Проверьте его в Настройках"
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Set up PYPSX to open a stock"
+msgstr "Настройте PYPSX, чтобы открыть акцию"
+
+#: src/service/provider_message.rs
+msgid "Set up your PYPSX API key before using stock charts."
+msgstr "Настройте ваш API-ключ PYPSX, прежде чем использовать графики акций."
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Stocks need a PYPSX key"
+msgstr "Для акций нужен ключ PYPSX"

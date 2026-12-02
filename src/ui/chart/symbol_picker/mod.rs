@@ -95,6 +95,8 @@ pub enum Output {
     OpenAlpacaSettings,
     /// Open Settings on the Oanda page; the picker stays open.
     OpenOandaSettings,
+    /// Open Settings on the PYPSX page; the picker stays open.
+    OpenPypsxSettings,
 }
 
 /// What the picker was opened for.
@@ -469,6 +471,7 @@ impl SymbolPicker {
             output = Some(match page {
                 SettingsPage::Alpaca => Output::OpenAlpacaSettings,
                 SettingsPage::Oanda => Output::OpenOandaSettings,
+                SettingsPage::Pypsx => Output::OpenPypsxSettings,
             });
         }
         if keys.close || clicked_outside {

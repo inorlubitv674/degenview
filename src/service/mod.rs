@@ -91,6 +91,11 @@ pub fn oanda_test_connection(login: &OandaCredentials) -> Result<(), ProviderErr
     wiring::venues().oanda.test_connection(login)
 }
 
+/// Settings ▸ PYPSX ▸ Test Connection, with the keys typed on the page.
+pub fn pypsx_test_connection(key_id: &str, secret_key: &str) -> Result<(), ProviderError> {
+    wiring::venues().pypsx.test_connection(key_id, secret_key)
+}
+
 /// Settings ▸ CoinMarketCap ▸ Test Connection, with the key saved (or in the environment).
 pub fn cmc_test_connection() -> Result<(), ProviderError> {
     wiring::venues().cmc.test_connection()

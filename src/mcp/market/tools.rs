@@ -15,7 +15,7 @@ use crate::mcp::market::{
 use crate::mcp::state::ClientIdentity;
 use crate::mcp::tools::{
     Caller, DegenViewMcp, McpSource, alpaca_configured, failure, invalid, oanda_configured,
-    parse_id, unexpected,
+    parse_id, pypsx_configured, unexpected,
 };
 use crate::model::mcp::Permission;
 use crate::model::watchlist::WatchlistInstrument;
@@ -55,7 +55,7 @@ const QUOTE_POLL: Duration = Duration::from_millis(100);
 const DEFAULT_ENTRY_PAGE: usize = 100;
 
 /// Providers searched when the caller names none: every one a market can be charted from.
-const ALL_SOURCES: [McpSource; 12] = [
+const ALL_SOURCES: [McpSource; 13] = [
     McpSource::Binance,
     McpSource::Coinbase,
     McpSource::Okx,
@@ -68,6 +68,7 @@ const ALL_SOURCES: [McpSource; 12] = [
     McpSource::Dexscreener,
     McpSource::Alpaca,
     McpSource::Oanda,
+    McpSource::Pypsx,
 ];
 
 #[derive(Debug, Clone, Deserialize, JsonSchema)]
@@ -78,7 +79,7 @@ pub struct MarketRef {
     /// The provider's own symbol, as `degenview_search_symbols` returns it: `BTCUSDT` (binance;
     /// `BTCUSDT.P` is its USDⓈ-M perpetual, which has no 1s candles),
     /// `BTC-USD` (coinbase), `BTC-USDT` (okx), `BTC/USD` (kraken), `BTCUSDT` (bybit), `BTC_USDT` (gateio), `BTCUSDT` (mexc), `BTC-EUR` (bitvavo), `bitcoin` (coingecko), `chain/address` (dexscreener), `AAPL`
-    /// (alpaca).
+    /// (alpaca), `OGDC` (pypsx).
     #[schemars(length(min = 1, max = 128))]
     pub symbol: String,
 }
@@ -446,6 +447,7 @@ fn search_all(
     query: &str,
     alpaca_ready: bool,
     oanda_ready: bool,
+    pypsx_ready: bool,
 ) -> Vec<(
     McpSource,
     Result<Vec<degenview_market::venue::search::SearchResult>, String>,
@@ -468,6 +470,13 @@ fn search_all(
                         return (
                             source,
                             Err("Oanda needs API credentials: add them in DegenView Settings > Oanda"
+                                .to_owned()),
+                        );
+                    }
+                    if data == DataSource::Pypsx && !pypsx_ready {
+                        return (
+                            source,
+                            Err("PYPSX needs API credentials: add them in DegenView Settings > PYPSX"
                                 .to_owned()),
                         );
                     }
@@ -495,7 +504,7 @@ fn search_all(
 impl DegenViewMcp {
     #[tool(
         name = "degenview_search_symbols",
-        description = "Search the market data providers for symbols by ticker or name. Returns, per hit, the `source` and `symbol` to pass to degenview_add_chart, degenview_get_quotes, degenview_create_price_alert and the watchlist tools, plus how the app labels it. Searches Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, Bitvavo, CoinGecko, DEXScreener and (with API keys) Alpaca stocks and Oanda forex side by side. Binance hits ending in `.P` (`BTCUSDT.P`) are USDⓈ-M perpetual futures, priced apart from the spot pair; a provider that fails is reported in `source_errors` while the others still answer. Hits only prove the provider lists the market; ask degenview_get_quotes for a price.",
+        description = "Search the market data providers for symbols by ticker or name. Returns, per hit, the `source` and `symbol` to pass to degenview_add_chart, degenview_get_quotes, degenview_create_price_alert and the watchlist tools, plus how the app labels it. Searches Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, Bitvavo, CoinGecko, DEXScreener and (with API keys) Alpaca stocks, Oanda forex and PYPSX Pakistan stocks side by side. Binance hits ending in `.P` (`BTCUSDT.P`) are USDⓈ-M perpetual futures, priced apart from the spot pair; a provider that fails is reported in `source_errors` while the others still answer. Hits only prove the provider lists the market; ask degenview_get_quotes for a price.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -536,12 +545,20 @@ impl DegenViewMcp {
         };
         let alpaca_ready = !sources.contains(&McpSource::Alpaca) || alpaca_configured().await;
         let oanda_ready = !sources.contains(&McpSource::Oanda) || oanda_configured().await;
+        let pypsx_ready = !sources.contains(&McpSource::Pypsx) || pypsx_configured().await;
         let search = self.shared.market_search();
         let worker = {
             let (query, sources) = (query.clone(), sources.clone());
             tokio::task::spawn_blocking(move || {
                 let _permit = permit;
-                search_all(&search, &sources, &query, alpaca_ready, oanda_ready)
+                search_all(
+                    &search,
+                    &sources,
+                    &query,
+                    alpaca_ready,
+                    oanda_ready,
+                    pypsx_ready,
+                )
             })
         };
         let outcomes = match tokio::time::timeout(SEARCH_DEADLINE, worker).await {
@@ -650,6 +667,11 @@ impl DegenViewMcp {
         if source == DataSource::Oanda && !oanda_configured().await {
             return Err(failure(&McpError::Unsupported(
                 "Oanda needs API credentials: add them in DegenView Settings > Oanda".into(),
+            )));
+        }
+        if source == DataSource::Pypsx && !pypsx_configured().await {
+            return Err(failure(&McpError::Unsupported(
+                "PYPSX needs API credentials: add them in DegenView Settings > PYPSX".into(),
             )));
         }
         let Some(permit) = self.shared.try_candle_job() else {

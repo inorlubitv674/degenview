@@ -34,7 +34,7 @@ const RELATED_LIMIT: usize = 6;
 
 /// The markets the picker lists, in the order the providers are asked (and so the order exchanges
 /// that list the same market appear in).
-pub const PROVIDERS: [DataSource; 12] = [
+pub const PROVIDERS: [DataSource; 13] = [
     DataSource::Binance,
     DataSource::Coinbase,
     DataSource::Okx,
@@ -47,6 +47,7 @@ pub const PROVIDERS: [DataSource; 12] = [
     DataSource::CoinGecko,
     DataSource::Alpaca,
     DataSource::Oanda,
+    DataSource::Pypsx,
 ];
 
 /// The prediction markets the Predictions tab asks, in the order their answers are listed.
@@ -95,12 +96,14 @@ impl Scope {
     pub fn includes(self, source: DataSource) -> bool {
         match self {
             Self::All | Self::Watchlists => PROVIDERS.contains(&source),
-            Self::Stocks => source == DataSource::Alpaca,
+            Self::Stocks => matches!(source, DataSource::Alpaca | DataSource::Pypsx),
             Self::Forex => source == DataSource::Oanda,
             Self::Crypto => {
                 PROVIDERS.contains(&source)
-                    && source != DataSource::Alpaca
-                    && source != DataSource::Oanda
+                    && !matches!(
+                        source,
+                        DataSource::Alpaca | DataSource::Oanda | DataSource::Pypsx
+                    )
             }
             Self::Predictions => PREDICTION_PROVIDERS.contains(&source),
             Self::Dashboards => source == DataSource::CoinMarketCap,
@@ -169,7 +172,7 @@ pub fn popular() -> Vec<SearchResult> {
 /// What kind of market a provider lists, as the list's right-hand column says it.
 pub fn market_kind(source: DataSource) -> &'static str {
     match source {
-        DataSource::Alpaca => tr!("Stock"),
+        DataSource::Alpaca | DataSource::Pypsx => tr!("Stock"),
         DataSource::Oanda => tr!("Forex"),
         DataSource::Polymarket | DataSource::Kalshi => tr!("Prediction"),
         DataSource::CoinMarketCap => tr!("Index"),
@@ -197,7 +200,7 @@ pub fn venue_group(source: DataSource) -> &'static str {
         | DataSource::Mexc
         | DataSource::Bitvavo => tr!("Crypto exchanges"),
         DataSource::DexScreener | DataSource::CoinGecko => tr!("DEX & aggregators"),
-        DataSource::Alpaca | DataSource::Oanda => tr!("Stocks & forex"),
+        DataSource::Alpaca | DataSource::Oanda | DataSource::Pypsx => tr!("Stocks & forex"),
         DataSource::Polymarket | DataSource::Kalshi => tr!("Predictions"),
         DataSource::CoinMarketCap => tr!("Index"),
     }
@@ -219,7 +222,7 @@ pub fn trading_kind(result: &SearchResult) -> &'static str {
         | DataSource::Bitvavo => tr!("Spot"),
         DataSource::DexScreener => tr!("DEX"),
         DataSource::CoinGecko => tr!("Aggregate"),
-        DataSource::Alpaca => tr!("Stock"),
+        DataSource::Alpaca | DataSource::Pypsx => tr!("Stock"),
         _ => "",
     }
 }
@@ -415,7 +418,8 @@ impl Related {
             found.insert(asset.clone(), answer);
             false
         });
-        if !PROVIDERS.contains(&of.source) || of.source == DataSource::Alpaca {
+        if !PROVIDERS.contains(&of.source) || matches!(of.source, DataSource::Alpaca | DataSource::Pypsx)
+        {
             return Some(Vec::new());
         }
         let asset = of.base_asset();
@@ -540,10 +544,14 @@ mod tests {
 
     #[test]
     fn a_scope_offers_only_its_own_venues() {
-        assert_eq!(Scope::Stocks.venues(), [DataSource::Alpaca]);
+        assert_eq!(
+            Scope::Stocks.venues(),
+            [DataSource::Alpaca, DataSource::Pypsx]
+        );
         assert_eq!(Scope::Forex.venues(), [DataSource::Oanda]);
         assert!(!Scope::Crypto.venues().contains(&DataSource::Alpaca));
         assert!(!Scope::Crypto.venues().contains(&DataSource::Oanda));
+        assert!(!Scope::Crypto.venues().contains(&DataSource::Pypsx));
         assert_eq!(Scope::All.venues().len(), PROVIDERS.len());
         assert_eq!(Scope::Watchlists.venues().len(), PROVIDERS.len());
         assert_eq!(Scope::Predictions.venues(), PREDICTION_PROVIDERS);

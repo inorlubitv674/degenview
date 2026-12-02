@@ -10,7 +10,7 @@ use crate::mcp::chart::drawings::{
 };
 use crate::mcp::tools::{
     Caller, DegenViewMcp, McpIndicator, McpSource, alpaca_configured, failure, invalid,
-    oanda_configured, parse_chart_id, parse_workspace_id, unexpected,
+    oanda_configured, parse_chart_id, parse_workspace_id, pypsx_configured, unexpected,
 };
 use crate::mcp::types::{
     AddChartResult, AddIndicatorResult, CandlesResult, ChartsResult, DrawingsChangeResult,
@@ -94,7 +94,7 @@ pub struct AddChartParams {
     /// The market data provider.
     pub source: McpSource,
     /// The provider's own symbol: `BTCUSDT` (binance), `BTC-USD` (coinbase), `bitcoin`
-    /// (coingecko), `chain/address` (dexscreener), `AAPL` (alpaca).
+    /// (coingecko), `chain/address` (dexscreener), `AAPL` (alpaca), `OGDC` (pypsx).
     #[schemars(length(min = 1, max = 128))]
     pub symbol: String,
 }
@@ -318,6 +318,11 @@ impl DegenViewMcp {
         if source == DataSource::Oanda && !oanda_configured().await {
             return Err(failure(&McpError::Unsupported(
                 "Oanda needs API credentials: add them in DegenView Settings > Oanda".into(),
+            )));
+        }
+        if source == DataSource::Pypsx && !pypsx_configured().await {
+            return Err(failure(&McpError::Unsupported(
+                "PYPSX needs API credentials: add them in DegenView Settings > PYPSX".into(),
             )));
         }
         match self

@@ -322,6 +322,7 @@ fn source_for_slug(slug: &str) -> Option<DataSource> {
         "DEXSCREENER" => Some(DataSource::DexScreener),
         "ALPACA" => Some(DataSource::Alpaca),
         "OANDA" => Some(DataSource::Oanda),
+        "PYPSX" => Some(DataSource::Pypsx),
         "POLYMARKET" => Some(DataSource::Polymarket),
         "KALSHI" => Some(DataSource::Kalshi),
         "CMC" => Some(DataSource::CoinMarketCap),

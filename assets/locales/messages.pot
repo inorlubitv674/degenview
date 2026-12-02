@@ -985,7 +985,7 @@ msgid "Add your Alpaca API key in Settings to see stock quotes"
 msgstr ""
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Add your Alpaca API keys in Settings."
+msgid "Add your Alpaca or PYPSX API keys in Settings."
 msgstr ""
 
 #: src/service/snapshot/providers/imgbb.rs
@@ -14837,7 +14837,7 @@ msgid "Search Failed"
 msgstr ""
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Search US stocks and ETFs, e.g. AAPL, Tesla"
+msgid "Search stocks and ETFs, e.g. AAPL, Tesla, OGDC"
 msgstr ""
 
 #: src/ui/workspace/empty_state/mod.rs
@@ -16153,7 +16153,7 @@ msgid "Stocks could not be searched"
 msgstr ""
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Stocks need Alpaca market data"
+msgid "Stocks need market data keys"
 msgstr ""
 
 #: src/ui/chart/symbol_picker/notice.rs
@@ -23487,4 +23487,52 @@ msgstr ""
 #: src/ui/window/chrome.rs
 msgctxt "window button"
 msgid "Minimize"
+msgstr ""
+
+#: src/service/provider_message.rs
+msgid "Add your PYPSX API key in Settings to see stock quotes"
+msgstr ""
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Add your PYPSX paper API keys to search and chart Pakistan stocks."
+msgstr ""
+
+#: src/ui/settings/window.rs
+msgid "Connect PYPSX to chart Pakistan stocks in DegenView."
+msgstr ""
+
+#: src/ui/settings/api_keys.rs
+msgid "Copy both values here. PYPSX only shows the secret once."
+msgstr ""
+
+#: src/ui/settings/api_keys.rs
+msgid "Create a PYPSX account and enable paper trading."
+msgstr ""
+
+#: src/ui/settings/api_keys.rs
+msgid "Keys removed. PYPSX charts need keys to load."
+msgstr ""
+
+#: src/ui/settings/api_keys.rs
+msgid "Open PYPSX"
+msgstr ""
+
+#: src/ui/settings/api_keys.rs
+msgid "Open the API keys section and generate a paper key pair."
+msgstr ""
+
+#: src/service/provider_message.rs
+msgid "PYPSX refused your API key. Check it in Settings"
+msgstr ""
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Set up PYPSX to open a stock"
+msgstr ""
+
+#: src/service/provider_message.rs
+msgid "Set up your PYPSX API key before using stock charts."
+msgstr ""
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Stocks need a PYPSX key"
 msgstr ""

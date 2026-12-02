@@ -12,7 +12,7 @@ use crate::model::labels;
 use crate::model::mcp::McpAction;
 use crate::platform;
 use crate::service::keychain::api_keys::{
-    AlpacaCredentialsStore, CoinMarketCapKeyStore, OandaCredentialsStore,
+    AlpacaCredentialsStore, CoinMarketCapKeyStore, OandaCredentialsStore, PypsxCredentialsStore,
 };
 use crate::ui::icons::{self, Icon};
 use crate::ui::kit::{Tone, time_text::relative_time};
@@ -39,6 +39,7 @@ pub enum SettingsSection {
     PineStudio,
     Alpaca,
     Oanda,
+    Pypsx,
     Brokers,
     CoinMarketCap,
     SecEdgar,
@@ -54,11 +55,12 @@ pub enum SettingsSection {
 }
 
 impl SettingsSection {
-    pub const ALL: [Self; 16] = [
+    pub const ALL: [Self; 17] = [
         Self::Appearance,
         Self::PineStudio,
         Self::Alpaca,
         Self::Oanda,
+        Self::Pypsx,
         Self::Brokers,
         Self::CoinMarketCap,
         Self::SecEdgar,
@@ -86,6 +88,7 @@ impl SettingsSection {
             Self::PineStudio => tr!("Pine Studio"),
             Self::Alpaca => "Alpaca",
             Self::Oanda => "Oanda",
+            Self::Pypsx => "PYPSX",
             Self::Brokers => tr!("Brokers"),
             Self::CoinMarketCap => "CoinMarketCap",
             Self::SecEdgar => "SEC EDGAR",
@@ -108,6 +111,7 @@ impl SettingsSection {
             Self::PineStudio => Color32::from_rgb(172, 142, 104),
             Self::Alpaca => Color32::from_rgb(255, 159, 10),
             Self::Oanda => Color32::from_rgb(0, 166, 81),
+            Self::Pypsx => Color32::from_rgb(0, 150, 136),
             Self::Brokers => Color32::from_rgb(255, 112, 67),
             Self::CoinMarketCap => Color32::from_rgb(10, 132, 255),
             Self::SecEdgar => Color32::from_rgb(125, 150, 185),
@@ -130,6 +134,7 @@ impl SettingsSection {
             Self::PineStudio => "pinestudio",
             Self::Alpaca => "alpaca",
             Self::Oanda => "oanda",
+            Self::Pypsx => "pypsx",
             Self::Brokers => "brokers",
             Self::CoinMarketCap => "coinmarketcap",
             Self::SecEdgar => "secedgar",
@@ -368,6 +373,7 @@ impl SettingsSection {
             Self::PineStudio => Icon::AngleBrackets,
             Self::Alpaca => Icon::ChartLine,
             Self::Oanda => Icon::Banknote,
+            Self::Pypsx => Icon::BuildingColumns,
             Self::Brokers => Icon::ArrowLeftRight,
             Self::CoinMarketCap => Icon::Gauge,
             Self::SecEdgar => Icon::DocText,
@@ -501,6 +507,15 @@ pub fn show(
                 section,
                 tr!("Connect Oanda to chart forex, metals and index CFDs in DegenView."),
                 |ui| api_keys::oanda_body(ui, &mut state.api_keys, store),
+            );
+        }
+        SettingsSection::Pypsx => {
+            let store = PypsxCredentialsStore::shared();
+            page_shell(
+                &mut page,
+                section,
+                tr!("Connect PYPSX to chart Pakistan stocks in DegenView."),
+                |ui| api_keys::pypsx_body(ui, &mut state.api_keys, store),
             );
         }
         SettingsSection::Brokers => {

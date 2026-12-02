@@ -72,6 +72,7 @@ fn source_of(prefix: &str) -> Option<DataSource> {
         DataSource::CoinGecko,
         DataSource::DexScreener,
         DataSource::Alpaca,
+        DataSource::Pypsx,
         DataSource::Polymarket,
         DataSource::Kalshi,
         DataSource::CoinMarketCap,

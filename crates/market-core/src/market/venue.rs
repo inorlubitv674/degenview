@@ -74,6 +74,7 @@ mod tests {
             ("DEXSCREENER", DataSource::DexScreener),
             ("ALPACA", DataSource::Alpaca),
             ("OANDA", DataSource::Oanda),
+            ("PYPSX", DataSource::Pypsx),
             ("POLYMARKET", DataSource::Polymarket),
             ("KALSHI", DataSource::Kalshi),
             ("CMC", DataSource::CoinMarketCap),

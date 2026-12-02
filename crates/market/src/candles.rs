@@ -151,6 +151,7 @@ mod tests {
             DataSource::Bitvavo,
             DataSource::Alpaca,
             DataSource::Oanda,
+            DataSource::Pypsx,
             DataSource::DexScreener,
         ] {
             for text in TABLE {

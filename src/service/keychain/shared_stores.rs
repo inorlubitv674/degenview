@@ -7,6 +7,7 @@
 
 use super::api_keys::{
     AlpacaCredentials, AlpacaCredentialsStore, CoinMarketCapKeyStore, OandaCredentialsStore,
+    PypsxCredentials, PypsxCredentialsStore,
 };
 use degenview_market_core::lock::lock;
 use degenview_market_core::market::oanda::OandaCredentials;
@@ -36,6 +37,10 @@ impl SharedStores {
         OandaCredentialsStore::shared()
     }
 
+    pub fn pypsx(&self) -> &'static PypsxCredentialsStore {
+        PypsxCredentialsStore::shared()
+    }
+
     pub fn coinmarketcap(&self) -> &'static CoinMarketCapKeyStore {
         CoinMarketCapKeyStore::shared()
     }
@@ -44,6 +49,7 @@ impl SharedStores {
     fn reset(&self) {
         let _ = self.alpaca().save(&AlpacaCredentials::default());
         let _ = self.oanda().save(&OandaCredentials::default());
+        let _ = self.pypsx().save(&PypsxCredentials::default());
         let _ = self.coinmarketcap().remove();
     }
 }

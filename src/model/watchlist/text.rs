@@ -334,6 +334,7 @@ fn instrument_from(token: &str) -> Result<WatchlistInstrument, String> {
             Ok(item(source, &symbol, &symbol, &symbol))
         }
         DataSource::Alpaca => stock(&rest),
+        DataSource::Pypsx => pypsx_ticker(&rest),
         DataSource::CoinGecko => {
             let id = rest.to_lowercase();
             let name = id
@@ -405,6 +406,15 @@ fn stock(symbol: &str) -> Result<WatchlistInstrument, String> {
         return Err("Not a US stock ticker".to_owned());
     }
     Ok(item(DataSource::Alpaca, &upper, &upper, &upper))
+}
+
+/// A PSX ticker: 1-6 letters (OGDC, ENGROH).
+fn pypsx_ticker(symbol: &str) -> Result<WatchlistInstrument, String> {
+    let upper = symbol.to_uppercase();
+    if !(1..=6).contains(&upper.len()) || !upper.chars().all(|c| c.is_ascii_uppercase()) {
+        return Err("Not a PSX ticker like OGDC or HBL".to_owned());
+    }
+    Ok(item(DataSource::Pypsx, &upper, &upper, &upper))
 }
 
 fn item(source: DataSource, symbol: &str, name: &str, label: &str) -> WatchlistInstrument {

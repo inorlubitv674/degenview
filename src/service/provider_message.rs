@@ -43,6 +43,9 @@ pub fn message(error: &ProviderError) -> String {
             DataSource::Oanda => {
                 tr!("Oanda refused your access token. Check it in Settings").to_owned()
             }
+            DataSource::Pypsx => {
+                tr!("PYPSX refused your API key. Check it in Settings").to_owned()
+            }
             _ => tr!(
                 "{provider} refused your API key. Check it in Settings",
                 provider = provider
@@ -61,6 +64,9 @@ pub fn message(error: &ProviderError) -> String {
             }
             DataSource::Oanda => {
                 tr!("Set up your Oanda account in Settings before using Oanda charts.").to_owned()
+            }
+            DataSource::Pypsx => {
+                tr!("Set up your PYPSX API key before using stock charts.").to_owned()
             }
             _ => tr!("Set up this provider's API key in Settings first.").to_owned(),
         },
@@ -123,6 +129,9 @@ pub fn quote_message(error: &ProviderError) -> String {
         }
         (ErrorKind::MissingKey, DataSource::Oanda) => {
             tr!("Add your Oanda credentials in Settings to see Oanda quotes").to_owned()
+        }
+        (ErrorKind::MissingKey, DataSource::Pypsx) => {
+            tr!("Add your PYPSX API key in Settings to see stock quotes").to_owned()
         }
         (ErrorKind::MissingKey, _) => {
             tr!("Add this provider's API key in Settings to see its quotes").to_owned()
