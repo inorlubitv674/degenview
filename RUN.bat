@@ -1,0 +1,16 @@
+@echo off
+rem DegenView - build and run on Windows (release mode).
+cd /d "%~dp0"
+where cargo >nul 2>nul
+if errorlevel 1 (
+  echo Rust is not installed or not on PATH.
+  echo Install it from https://rustup.rs, then reopen this window.
+  pause
+  exit /b 1
+)
+cargo run --release
+if errorlevel 1 (
+  echo.
+  echo The build or run failed - see the messages above.
+  pause
+)
