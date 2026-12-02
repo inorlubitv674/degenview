@@ -33,6 +33,7 @@ No account. No subscription.
 - **Crypto** from Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, Bitvavo, CoinGecko and on-chain DEX pairs, searchable side by side.
 - **Binance perpetual futures** (USDⓈ-M) next to spot, written `BTCUSDT.P`, with their own history, live candles and order book.
 - **US stocks and ETFs** through Alpaca. A free key is all you need.
+- **Pakistan stocks (PSX)** through PYPSX, in charts, symbol search and watchlists: daily candles back to 1998 and 1-minute and 1-hour candles since October 2025. Needs a free PYPSX paper key from markets.pypsx.com, added in Settings.
 - **Forex, metals and index CFDs** through Oanda, in charts, symbol search and watchlists. Needs your Oanda account ID and access token, of a live or a practice account.
 - **Prediction markets** from Polymarket and Kalshi, charted as probabilities.
 - **Market-wide gauges** such as Crypto Fear and Greed and Altcoin Season.
