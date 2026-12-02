@@ -123,7 +123,7 @@ pub fn native_name(symbol: &TvSymbol) -> Option<(DataSource, String)> {
         return None;
     }
     match source {
-        DataSource::Alpaca => Some((source, symbol.ticker().to_owned())),
+        DataSource::Alpaca | DataSource::Pypsx => Some((source, symbol.ticker().to_owned())),
         _ => {
             let (base, quote) = symbol.pair()?;
             Some((source, pair_on(source, base, quote)?))

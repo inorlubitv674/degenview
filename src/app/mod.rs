@@ -82,6 +82,8 @@ enum AppAction {
     OpenSecSettings,
     /// Open Settings on the Oanda page.
     OpenOandaSettings,
+    /// Open Settings on the PYPSX page.
+    OpenPypsxSettings,
     OpenBrokerSettings,
     /// Open Settings on the AI Assistant page.
     OpenAiSettings,

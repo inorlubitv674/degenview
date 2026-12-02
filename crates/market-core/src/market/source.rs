@@ -19,6 +19,7 @@ pub enum DataSource {
     DexScreener,
     Alpaca,
     Oanda,
+    Pypsx,
     Polymarket,
     Kalshi,
     CoinMarketCap,
@@ -39,6 +40,7 @@ impl DataSource {
             Self::DexScreener => "DEXScreener",
             Self::Alpaca => "Alpaca (IEX)",
             Self::Oanda => "Oanda",
+            Self::Pypsx => "PYPSX",
             Self::Polymarket => "Polymarket",
             Self::Kalshi => "Kalshi",
             Self::CoinMarketCap => "CoinMarketCap",
@@ -60,6 +62,7 @@ impl DataSource {
             Self::DexScreener => "DEXSCREENER",
             Self::Alpaca => "ALPACA",
             Self::Oanda => "OANDA",
+            Self::Pypsx => "PYPSX",
             Self::Polymarket => "POLYMARKET",
             Self::Kalshi => "KALSHI",
             Self::CoinMarketCap => "CMC",
@@ -67,7 +70,7 @@ impl DataSource {
     }
 
     /// Every source, in the order the pickers list them.
-    pub const ALL: [DataSource; 15] = [
+    pub const ALL: [DataSource; 16] = [
         DataSource::Binance,
         DataSource::Coinbase,
         DataSource::Okx,
@@ -80,6 +83,7 @@ impl DataSource {
         DataSource::DexScreener,
         DataSource::Alpaca,
         DataSource::Oanda,
+        DataSource::Pypsx,
         DataSource::Polymarket,
         DataSource::Kalshi,
         DataSource::CoinMarketCap,
@@ -114,9 +118,12 @@ impl DataSource {
             | Self::Gate
             | Self::Mexc
             | Self::Bitvavo => Some(30 * SECOND),
-            Self::Alpaca | Self::Oanda | Self::Polymarket | Self::Kalshi | Self::CoinMarketCap => {
-                Some(60 * SECOND)
-            }
+            Self::Alpaca
+            | Self::Oanda
+            | Self::Pypsx
+            | Self::Polymarket
+            | Self::Kalshi
+            | Self::CoinMarketCap => Some(60 * SECOND),
         }
     }
 
@@ -141,6 +148,7 @@ impl DataSource {
                 | Self::DexScreener
                 | Self::Alpaca
                 | Self::Oanda
+                | Self::Pypsx
         )
     }
 

@@ -182,7 +182,7 @@ mod credentials {
     use super::super::credentials::KeychainCredentials;
     use crate::service::keychain::api_keys::{
         AlpacaCredentials, AlpacaCredentialsStore, CoinMarketCapKeyStore, MemoryBackend,
-        OandaCredentialsStore,
+        OandaCredentialsStore, PypsxCredentials, PypsxCredentialsStore,
     };
     use degenview_market::ports::credentials::Credentials;
     use degenview_market_core::market::oanda::{OandaCredentials, OandaEnvironment};
@@ -190,6 +190,7 @@ mod credentials {
     struct Stores {
         alpaca: AlpacaCredentialsStore,
         oanda: OandaCredentialsStore,
+        pypsx: PypsxCredentialsStore,
         cmc: CoinMarketCapKeyStore,
     }
 
@@ -198,12 +199,19 @@ mod credentials {
         Stores {
             alpaca: AlpacaCredentialsStore::with_backend(Box::new(MemoryBackend::default())),
             oanda: OandaCredentialsStore::with_backend(Box::new(MemoryBackend::default())),
+            pypsx: PypsxCredentialsStore::with_backend(Box::new(MemoryBackend::default())),
             cmc: CoinMarketCapKeyStore::with_backend(Box::new(MemoryBackend::default())),
         }
     }
 
     fn over(stores: &Stores, env: fn(&str) -> Option<String>) -> KeychainCredentials<'_> {
-        KeychainCredentials::over(&stores.alpaca, &stores.oanda, &stores.cmc, env)
+        KeychainCredentials::over(
+            &stores.alpaca,
+            &stores.oanda,
+            &stores.pypsx,
+            &stores.cmc,
+            env,
+        )
     }
 
     fn no_env(_: &str) -> Option<String> {
@@ -228,11 +236,22 @@ mod credentials {
                 environment: OandaEnvironment::Practice,
             })
             .unwrap();
+        stores
+            .pypsx
+            .save(&PypsxCredentials {
+                key_id: "pypsx-id".to_owned(),
+                secret_key: "pypsx-secret".to_owned(),
+            })
+            .unwrap();
         stores.cmc.save("cmc-key").unwrap();
         let credentials = over(&stores, no_env);
         assert_eq!(
             credentials.alpaca(),
             Some(("alpaca-id".to_owned(), "alpaca-secret".to_owned()))
+        );
+        assert_eq!(
+            credentials.pypsx(),
+            Some(("pypsx-id".to_owned(), "pypsx-secret".to_owned()))
         );
         assert_eq!(
             credentials.oanda(),
@@ -252,6 +271,7 @@ mod credentials {
         let credentials = over(&stores, no_env);
         assert_eq!(credentials.alpaca(), None);
         assert_eq!(credentials.oanda(), None);
+        assert_eq!(credentials.pypsx(), None);
         assert_eq!(credentials.cmc().as_deref(), Some("cmc-key"));
     }
 
@@ -264,6 +284,8 @@ mod credentials {
                     "DEGENVIEW_ALPACA_SECRET_KEY" => "env-alpaca-secret",
                     "DEGENVIEW_OANDA_ACCOUNT_ID" => "env-account",
                     "DEGENVIEW_OANDA_ACCESS_TOKEN" => "env-token",
+                    "DEGENVIEW_PYPSX_KEY_ID" => "env-pypsx-id",
+                    "DEGENVIEW_PYPSX_SECRET_KEY" => "env-pypsx-secret",
                     "DEGENVIEW_CMC_API_KEY" => "env-cmc",
                     _ => return None,
                 }
@@ -280,6 +302,10 @@ mod credentials {
         assert_eq!(
             (oanda.account_id.as_str(), oanda.access_token.as_str()),
             ("env-account", "env-token")
+        );
+        assert_eq!(
+            credentials.pypsx(),
+            Some(("env-pypsx-id".to_owned(), "env-pypsx-secret".to_owned()))
         );
         assert_eq!(credentials.cmc().as_deref(), Some("env-cmc"));
     }

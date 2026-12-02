@@ -846,8 +846,8 @@ msgid "Add your Alpaca API key in Settings to see stock quotes"
 msgstr "在设置中添加 Alpaca API 密钥后即可查看股票报价"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Add your Alpaca API keys in Settings."
-msgstr "在设置中添加你的 Alpaca API 密钥。"
+msgid "Add your Alpaca or PYPSX API keys in Settings."
+msgstr "在设置中添加你的 Alpaca 或 PYPSX API 密钥。"
 
 #: src/service/snapshot/providers/imgbb.rs
 msgid "Add your ImgBB API key in Settings ▸ Snapshots to share."
@@ -12953,8 +12953,8 @@ msgid "Search Failed"
 msgstr "搜索失败"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Search US stocks and ETFs, e.g. AAPL, Tesla"
-msgstr "搜索美股和 ETF，例如 AAPL、Tesla"
+msgid "Search stocks and ETFs, e.g. AAPL, Tesla, OGDC"
+msgstr "搜索股票和 ETF，例如 AAPL、Tesla、OGDC"
 
 #: src/ui/workspace/empty_state/mod.rs
 msgid "Search a market, or pick up where you left off."
@@ -14127,8 +14127,8 @@ msgid "Stocks could not be searched"
 msgstr "无法搜索股票"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Stocks need Alpaca market data"
-msgstr "股票需要 Alpaca 行情数据"
+msgid "Stocks need market data keys"
+msgstr "股票需要市场数据密钥"
 
 #: src/ui/chart/symbol_picker/mod.rs
 msgid "Stocks need an Alpaca key"
@@ -21762,3 +21762,51 @@ msgstr "已取消 {symbol} 的 PAPER 订单：它以 {quote} 计价，{currency}
 #: src/model/paper/note.rs
 msgid "PAPER position of {quantity} {symbol} removed with no profit or loss: it is priced in {quote}, which a {currency} account cannot book"
 msgstr "已移除 {quantity} {symbol} 的 PAPER 持仓，不计盈亏：它以 {quote} 计价，{currency} 账户无法入账"
+
+#: src/service/provider_message.rs
+msgid "Add your PYPSX API key in Settings to see stock quotes"
+msgstr "在设置中添加你的 PYPSX API 密钥以查看股票报价"
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Add your PYPSX paper API keys to search and chart Pakistan stocks."
+msgstr "添加你的 PYPSX 模拟盘 API 密钥，以搜索和绘制巴基斯坦股票图表。"
+
+#: src/ui/settings/window.rs
+msgid "Connect PYPSX to chart Pakistan stocks in DegenView."
+msgstr "连接 PYPSX，在 DegenView 中绘制巴基斯坦股票图表。"
+
+#: src/ui/settings/api_keys.rs
+msgid "Copy both values here. PYPSX only shows the secret once."
+msgstr "把两个值都复制到这里。PYPSX 只显示一次密钥。"
+
+#: src/ui/settings/api_keys.rs
+msgid "Create a PYPSX account and enable paper trading."
+msgstr "创建 PYPSX 账户并启用模拟交易。"
+
+#: src/ui/settings/api_keys.rs
+msgid "Keys removed. PYPSX charts need keys to load."
+msgstr "密钥已移除。PYPSX 图表需要密钥才能加载。"
+
+#: src/ui/settings/api_keys.rs
+msgid "Open PYPSX"
+msgstr "打开 PYPSX"
+
+#: src/ui/settings/api_keys.rs
+msgid "Open the API keys section and generate a paper key pair."
+msgstr "打开 API 密钥部分并生成一对模拟盘密钥。"
+
+#: src/service/provider_message.rs
+msgid "PYPSX refused your API key. Check it in Settings"
+msgstr "PYPSX 拒绝了你的 API 密钥。请在设置中检查"
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Set up PYPSX to open a stock"
+msgstr "设置 PYPSX 以打开股票"
+
+#: src/service/provider_message.rs
+msgid "Set up your PYPSX API key before using stock charts."
+msgstr "在使用股票图表前设置你的 PYPSX API 密钥。"
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Stocks need a PYPSX key"
+msgstr "股票需要 PYPSX 密钥"

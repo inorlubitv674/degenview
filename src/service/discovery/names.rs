@@ -70,6 +70,11 @@ impl Directory {
                     .and_then(|quote| currency_name(&quote))
                     .map(str::to_owned),
             },
+            // PYPSX names the company with its ticker, as its symbol list gives it.
+            DataSource::Pypsx => AssetNames {
+                base: result.company().map(company_name),
+                quote: None,
+            },
             DataSource::Polymarket | DataSource::Kalshi | DataSource::CoinMarketCap => {
                 AssetNames::default()
             }

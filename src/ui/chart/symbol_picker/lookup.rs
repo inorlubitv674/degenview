@@ -236,14 +236,18 @@ mod tests {
                 "DEXScreener",
                 "CoinGecko",
                 "Alpaca",
-                "Oanda"
+                "Oanda",
+                "PYPSX"
             ]
         );
         assert_eq!(
             names(&of("coinbase:btc", Scope::All), Scope::All),
             ["Coinbase"]
         );
-        assert_eq!(names(&of("btc", Scope::Stocks), Scope::Stocks), ["Alpaca"]);
+        assert_eq!(
+            names(&of("btc", Scope::Stocks), Scope::Stocks),
+            ["Alpaca", "PYPSX"]
+        );
         assert_eq!(names(&of("eur", Scope::Forex), Scope::Forex), ["Oanda"]);
     }
 }

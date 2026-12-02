@@ -100,6 +100,8 @@ pub enum WorkspaceAction {
     OpenAlpacaSettings,
     /// Open Settings on the Oanda page (the symbol picker's "Set up Oanda to search forex" notice).
     OpenOandaSettings,
+    /// Open Settings on the PYPSX page (the symbol picker's "Stocks need a PYPSX key" notice).
+    OpenPypsxSettings,
     /// Open Settings on the Brokers page (the live trading panel).
     OpenBrokerSettings,
     /// Open Settings on the Snapshots page (the camera menu's "Configure Snapshots…").

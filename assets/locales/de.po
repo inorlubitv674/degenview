@@ -849,8 +849,8 @@ msgid "Add your Alpaca API key in Settings to see stock quotes"
 msgstr "Hinterlege deinen Alpaca-API-Schlüssel in den Einstellungen, um Aktienkurse zu sehen"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Add your Alpaca API keys in Settings."
-msgstr "Hinterlege deine Alpaca-API-Schlüssel in den Einstellungen."
+msgid "Add your Alpaca or PYPSX API keys in Settings."
+msgstr "Hinterlege deine Alpaca- oder PYPSX-API-Schlüssel in den Einstellungen."
 
 #: src/service/snapshot/providers/imgbb.rs
 msgid "Add your ImgBB API key in Settings ▸ Snapshots to share."
@@ -13003,8 +13003,8 @@ msgid "Search Failed"
 msgstr "Suche fehlgeschlagen"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Search US stocks and ETFs, e.g. AAPL, Tesla"
-msgstr "US-Aktien und ETFs suchen, z. B. AAPL, Tesla"
+msgid "Search stocks and ETFs, e.g. AAPL, Tesla, OGDC"
+msgstr "Aktien und ETFs suchen, z. B. AAPL, Tesla, OGDC"
 
 #: src/ui/workspace/empty_state/mod.rs
 msgid "Search a market, or pick up where you left off."
@@ -14179,8 +14179,8 @@ msgid "Stocks could not be searched"
 msgstr "Aktien konnten nicht durchsucht werden"
 
 #: src/pine_studio/preview/market_picker.rs
-msgid "Stocks need Alpaca market data"
-msgstr "Aktien brauchen Alpaca-Marktdaten"
+msgid "Stocks need market data keys"
+msgstr "Aktien brauchen Marktdaten-Schlüssel"
 
 #: src/ui/chart/symbol_picker/mod.rs
 msgid "Stocks need an Alpaca key"
@@ -22027,3 +22027,51 @@ msgstr "PAPER-Order für {symbol} storniert: Der Markt notiert in {quote}, was e
 #: src/model/paper/note.rs
 msgid "PAPER position of {quantity} {symbol} removed with no profit or loss: it is priced in {quote}, which a {currency} account cannot book"
 msgstr "PAPER-Position von {quantity} {symbol} ohne Gewinn oder Verlust entfernt: Der Markt notiert in {quote}, was ein Konto in {currency} nicht buchen kann"
+
+#: src/service/provider_message.rs
+msgid "Add your PYPSX API key in Settings to see stock quotes"
+msgstr "Hinterlege deinen PYPSX-API-Schlüssel in den Einstellungen, um Aktienkurse zu sehen"
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Add your PYPSX paper API keys to search and chart Pakistan stocks."
+msgstr "Hinterlege deine PYPSX-Paper-API-Schlüssel, um pakistanische Aktien zu suchen und zu charten."
+
+#: src/ui/settings/window.rs
+msgid "Connect PYPSX to chart Pakistan stocks in DegenView."
+msgstr "Verbinde PYPSX, um pakistanische Aktien in DegenView zu charten."
+
+#: src/ui/settings/api_keys.rs
+msgid "Copy both values here. PYPSX only shows the secret once."
+msgstr "Kopiere beide Werte hierher. PYPSX zeigt das Geheimnis nur einmal."
+
+#: src/ui/settings/api_keys.rs
+msgid "Create a PYPSX account and enable paper trading."
+msgstr "Erstelle ein PYPSX-Konto und aktiviere den Paper-Handel."
+
+#: src/ui/settings/api_keys.rs
+msgid "Keys removed. PYPSX charts need keys to load."
+msgstr "Schlüssel entfernt. PYPSX-Charts brauchen Schlüssel zum Laden."
+
+#: src/ui/settings/api_keys.rs
+msgid "Open PYPSX"
+msgstr "PYPSX öffnen"
+
+#: src/ui/settings/api_keys.rs
+msgid "Open the API keys section and generate a paper key pair."
+msgstr "Öffne den API-Schlüssel-Bereich und erstelle ein Paper-Schlüsselpaar."
+
+#: src/service/provider_message.rs
+msgid "PYPSX refused your API key. Check it in Settings"
+msgstr "PYPSX hat deinen API-Schlüssel abgelehnt. Prüfe ihn in den Einstellungen"
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Set up PYPSX to open a stock"
+msgstr "Richte PYPSX ein, um eine Aktie zu öffnen"
+
+#: src/service/provider_message.rs
+msgid "Set up your PYPSX API key before using stock charts."
+msgstr "Richte deinen PYPSX-API-Schlüssel ein, bevor du Aktien-Charts nutzt."
+
+#: src/ui/chart/symbol_picker/notice.rs
+msgid "Stocks need a PYPSX key"
+msgstr "Aktien brauchen einen PYPSX-Schlüssel"

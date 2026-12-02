@@ -120,6 +120,7 @@ impl ChartWorkspace {
             }
             Some(Output::OpenAlpacaSettings) => actions.push(WorkspaceAction::OpenAlpacaSettings),
             Some(Output::OpenOandaSettings) => actions.push(WorkspaceAction::OpenOandaSettings),
+            Some(Output::OpenPypsxSettings) => actions.push(WorkspaceAction::OpenPypsxSettings),
             None => {}
         }
         if !self.symbol_picker.is_open() {

@@ -226,6 +226,11 @@ const OANDA: [Timeframe; 19] = [
     Timeframe::WEEK_1,
 ];
 
+/// PYPSX's intervals: 1 minute, 1 hour and 1 day. Daily bars go back to 1998-06-30 (adjusted
+/// for splits, bonus shares, rights and dividends); intraday 1-minute bars are available from
+/// 2025-10-20. The venue is asked for 1-minute bars and folds the rest.
+const PYPSX: [Timeframe; 3] = [minutes(1), hours(1), Timeframe::DAY_1];
+
 /// GeckoTerminal's OHLCV aggregates (it indexes DEXScreener's pools): minute 1, 5 and 15, hour 1,
 /// 4 and 12, and the day.
 const GECKOTERMINAL: [Timeframe; 7] = [
@@ -258,6 +263,7 @@ impl DataSource {
             Self::Bitvavo => &BITVAVO,
             Self::Alpaca => &ALPACA,
             Self::Oanda => &OANDA,
+            Self::Pypsx => &PYPSX,
             Self::DexScreener => &GECKOTERMINAL,
             Self::CoinGecko | Self::Polymarket | Self::Kalshi | Self::CoinMarketCap => &[],
         }
@@ -312,6 +318,7 @@ impl DataSource {
             | Self::Bitvavo
             | Self::Alpaca
             | Self::Oanda
+            | Self::Pypsx
             | Self::DexScreener => self.plan(timeframe).is_some(),
             Self::CoinGecko => samples::chart_days(timeframe, 1).is_some(),
             // Their lines are drawn from points a minute or more apart.

@@ -139,6 +139,9 @@ impl DegenViewApp {
                 AppAction::OpenOandaSettings => {
                     self.open_settings_page(ctx, SettingsHost::open_oanda);
                 }
+                AppAction::OpenPypsxSettings => {
+                    self.open_settings_page(ctx, SettingsHost::open_pypsx);
+                }
                 AppAction::OpenBrokerSettings => {
                     self.open_settings_page(ctx, SettingsHost::open_brokers);
                 }

@@ -27,6 +27,7 @@ mod mexc;
 mod oanda;
 mod okx;
 mod paging;
+mod pypsx;
 mod polymarket;
 pub mod ports;
 pub mod retry;

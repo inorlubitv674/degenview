@@ -11,7 +11,7 @@ const TABLE: [&str; 24] = [
     "3D", "5D", "1W", "2W", "1M", "2M", "3M", "6M", "1Y",
 ];
 
-const CANDLE_SOURCES: [DataSource; 10] = [
+const CANDLE_SOURCES: [DataSource; 11] = [
     DataSource::Binance,
     DataSource::Coinbase,
     DataSource::Okx,
@@ -22,6 +22,7 @@ const CANDLE_SOURCES: [DataSource; 10] = [
     DataSource::Alpaca,
     DataSource::DexScreener,
     DataSource::Oanda,
+    DataSource::Pypsx,
 ];
 
 #[test]

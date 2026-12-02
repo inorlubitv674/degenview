@@ -68,6 +68,7 @@ pub(super) const NOTICE_BUTTON_INSET: f32 = (NOTICE_HEIGHT - NOTICE_BUTTON_HEIGH
 pub(super) enum SettingsPage {
     Alpaca,
     Oanda,
+    Pypsx,
 }
 
 impl SettingsPage {
@@ -75,6 +76,7 @@ impl SettingsPage {
         match source {
             DataSource::Alpaca => Some(Self::Alpaca),
             DataSource::Oanda => Some(Self::Oanda),
+            DataSource::Pypsx => Some(Self::Pypsx),
             _ => None,
         }
     }
@@ -84,6 +86,7 @@ impl SettingsPage {
         match self {
             Self::Alpaca => api_keys::alpaca_credentials().is_some(),
             Self::Oanda => api_keys::oanda_credentials().is_some(),
+            Self::Pypsx => api_keys::pypsx_credentials().is_some(),
         }
     }
 
@@ -93,7 +96,7 @@ impl SettingsPage {
 
     pub(super) fn search_failure_title(self) -> Option<&'static str> {
         match self {
-            Self::Alpaca => Some(tr!("Stocks could not be searched")),
+            Self::Alpaca | Self::Pypsx => Some(tr!("Stocks could not be searched")),
             Self::Oanda => None,
         }
     }
@@ -111,6 +114,14 @@ impl SettingsPage {
             Self::Oanda => (
                 tr!("Set up Oanda to search forex"),
                 tr!("Add your Oanda credentials to search forex, metals and index CFDs."),
+            ),
+            Self::Pypsx => (
+                if for_pick {
+                    tr!("Set up PYPSX to open a stock")
+                } else {
+                    tr!("Stocks need a PYPSX key")
+                },
+                tr!("Add your PYPSX paper API keys to search and chart Pakistan stocks."),
             ),
         };
         Notice::missing_key(title, detail.to_owned(), self)

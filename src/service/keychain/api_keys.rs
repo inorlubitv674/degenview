@@ -22,6 +22,8 @@ const OANDA_SERVICE: &str = "es.nico.degenview.oanda";
 const OANDA_ACCOUNT: &str = "credentials-v1";
 const CMC_SERVICE: &str = "es.nico.degenview.coinmarketcap";
 const CMC_ACCOUNT: &str = "api-key-v1";
+const PYPSX_SERVICE: &str = "es.nico.degenview.pypsx";
+const PYPSX_ACCOUNT: &str = "credentials-v1";
 
 // MARK: Backend
 
@@ -223,6 +225,68 @@ impl OandaCredentialsStore {
 
     pub fn shared() -> &'static Self {
         static STORE: OnceLock<OandaCredentialsStore> = OnceLock::new();
+        STORE.get_or_init(|| Self::with_backend(default_backend()))
+    }
+}
+
+// MARK: PYPSX
+
+/// The PYPSX paper key id and secret. The stored item is this struct as JSON (`keyID`,
+/// `secretKey`), the shape the Swift app wrote; its `Debug` leaves the secret out.
+#[derive(Clone, Default, Deserialize, Eq, PartialEq, Serialize)]
+pub struct PypsxCredentials {
+    #[serde(rename = "keyID")]
+    pub key_id: String,
+    #[serde(rename = "secretKey")]
+    pub secret_key: String,
+}
+
+impl std::fmt::Debug for PypsxCredentials {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PypsxCredentials")
+            .field("key_id", &self.key_id)
+            .field("secret_key", &"<redacted>")
+            .finish()
+    }
+}
+
+impl CredentialPair for PypsxCredentials {
+    type Record = Self;
+
+    fn record(&self) -> Self {
+        self.clone()
+    }
+
+    fn from_record(record: Self) -> Self {
+        record
+    }
+
+    fn fields(&self) -> (&str, &str) {
+        (&self.key_id, &self.secret_key)
+    }
+
+    fn trimmed(&self) -> Self {
+        Self {
+            key_id: self.key_id.trim().to_owned(),
+            secret_key: self.secret_key.trim().to_owned(),
+        }
+    }
+}
+
+const PYPSX_SHARED: Scope = Scope {
+    service: PYPSX_SERVICE,
+    shared_group: true,
+};
+
+pub type PypsxCredentialsStore = CredentialsStore<PypsxCredentials>;
+
+impl PypsxCredentialsStore {
+    pub fn with_backend(backend: Box<dyn KeyBackend>) -> Self {
+        Self::new(backend, PYPSX_SHARED, PYPSX_ACCOUNT, None)
+    }
+
+    pub fn shared() -> &'static Self {
+        static STORE: OnceLock<PypsxCredentialsStore> = OnceLock::new();
         STORE.get_or_init(|| Self::with_backend(default_backend()))
     }
 }
@@ -474,6 +538,8 @@ pub const OANDA_ACCESS_TOKEN_ENV: &str = "DEGENVIEW_OANDA_ACCESS_TOKEN";
 /// `live` (the default) or `practice`.
 pub const OANDA_ENVIRONMENT_ENV: &str = "DEGENVIEW_OANDA_ENVIRONMENT";
 pub const CMC_API_KEY_ENV: &str = "DEGENVIEW_CMC_API_KEY";
+pub const PYPSX_KEY_ID_ENV: &str = "DEGENVIEW_PYPSX_KEY_ID";
+pub const PYPSX_SECRET_KEY_ENV: &str = "DEGENVIEW_PYPSX_SECRET_KEY";
 
 fn non_empty(value: Option<String>) -> Option<String> {
     value
@@ -517,6 +583,7 @@ fn holder(source: DataSource) -> Option<&'static dyn KeyHolder> {
     match source {
         DataSource::Alpaca => Some(AlpacaCredentialsStore::shared()),
         DataSource::Oanda => Some(OandaCredentialsStore::shared()),
+        DataSource::Pypsx => Some(PypsxCredentialsStore::shared()),
         DataSource::CoinMarketCap => Some(CoinMarketCapKeyStore::shared()),
         _ => None,
     }
@@ -595,6 +662,36 @@ pub fn oanda_credentials_with(
 
 pub fn oanda_credentials() -> Option<OandaCredentials> {
     oanda_credentials_with(OandaCredentialsStore::shared(), &|name| {
+        std::env::var(name).ok()
+    })
+}
+
+/// Whether PYPSX credentials are saved, for anything that only needs to know (a chart picker,
+/// the MCP server). Like [`alpaca_configured`]: attributes only, never a prompt.
+pub fn pypsx_configured() -> bool {
+    PypsxCredentialsStore::shared().is_configured()
+}
+
+/// The PYPSX paper key id and secret to send: what the user saved in Settings, else the
+/// environment.
+pub fn pypsx_credentials_with(
+    store: &PypsxCredentialsStore,
+    env: &dyn Fn(&str) -> Option<String>,
+) -> Option<(String, String)> {
+    if store.is_configured() {
+        let saved = store.credentials();
+        if saved.is_configured() {
+            return Some((saved.key_id, saved.secret_key));
+        }
+    }
+    Some((
+        non_empty(env(PYPSX_KEY_ID_ENV))?,
+        non_empty(env(PYPSX_SECRET_KEY_ENV))?,
+    ))
+}
+
+pub fn pypsx_credentials() -> Option<(String, String)> {
+    pypsx_credentials_with(PypsxCredentialsStore::shared(), &|name| {
         std::env::var(name).ok()
     })
 }
@@ -1166,6 +1263,7 @@ mod tests {
         for source in [
             DataSource::Alpaca,
             DataSource::Oanda,
+            DataSource::Pypsx,
             DataSource::CoinMarketCap,
         ] {
             assert!(key_stamp(source).is_some(), "{source:?}");
@@ -1177,7 +1275,7 @@ mod tests {
         for source in DataSource::ALL {
             let needs = matches!(
                 source,
-                DataSource::Alpaca | DataSource::Oanda | DataSource::CoinMarketCap
+                DataSource::Alpaca | DataSource::Oanda | DataSource::Pypsx | DataSource::CoinMarketCap
             );
             assert_eq!(key_stamp(source).is_some(), needs, "{source:?}");
         }

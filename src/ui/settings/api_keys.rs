@@ -8,7 +8,7 @@ use crate::i18n::tr;
 use crate::model::labels;
 use crate::service::keychain::api_keys::{
     AlpacaCredentials, AlpacaCredentialsStore, CoinMarketCapKeyStore, CredentialPair,
-    CredentialsStore, OandaCredentialsStore,
+    CredentialsStore, OandaCredentialsStore, PypsxCredentials, PypsxCredentialsStore,
 };
 use crate::service::provider_message;
 use crate::service::work_queue;
@@ -27,6 +27,7 @@ use eframe::egui;
 
 pub type AlpacaForm = CredentialForm<AlpacaCredentials>;
 pub type OandaForm = CredentialForm<OandaCredentials>;
+pub type PypsxForm = CredentialForm<PypsxCredentials>;
 
 #[derive(Default)]
 pub struct CredentialForm<C> {
@@ -56,6 +57,7 @@ pub struct CmcForm {
 pub struct ApiKeysState {
     pub alpaca: AlpacaForm,
     pub oanda: OandaForm,
+    pub pypsx: PypsxForm,
     pub cmc: CmcForm,
 }
 
@@ -101,6 +103,22 @@ impl CredentialFormCopy for OandaCredentials {
 
     fn remove_error(error: String) -> String {
         tr!("Could not remove the credentials: {error}", error = error)
+    }
+}
+
+impl CredentialFormCopy for PypsxCredentials {
+    const SOURCE: DataSource = DataSource::Pypsx;
+
+    fn saved_label() -> &'static str {
+        tr!("Keys saved")
+    }
+
+    fn removed_message() -> &'static str {
+        tr!("Keys removed. PYPSX charts need keys to load.")
+    }
+
+    fn remove_error(error: String) -> String {
+        tr!("Could not remove the keys: {error}", error = error)
     }
 }
 
@@ -500,6 +518,83 @@ pub fn oanda_body(ui: &mut egui::Ui, state: &mut ApiKeysState, store: &OandaCred
                 tr!("Open the Oanda API documentation"),
                 "https://developer.oanda.com/",
             );
+        });
+    });
+}
+
+pub fn pypsx_body(ui: &mut egui::Ui, state: &mut ApiKeysState, store: &PypsxCredentialsStore) {
+    let form = &mut state.pypsx;
+    form.load(store);
+    form.poll_test();
+    if form.is_testing() {
+        ui.ctx()
+            .request_repaint_after(std::time::Duration::from_millis(150));
+    }
+    let (text, tone) = form.badge();
+    kit::status_badge(ui, text, tone);
+    ui.add_space(18.0);
+    section(ui, tr!("API credentials"), None, |ui| {
+        card(ui, |ui| {
+            ui.vertical(|ui| {
+                let key_id = field(
+                    ui,
+                    "pypsx-key-id",
+                    tr!("API Key ID"),
+                    None,
+                    "PK_…",
+                    &mut form.credentials.key_id,
+                    false,
+                );
+                form.autosave.watch(&key_id, false);
+                ui.add_space(12.0);
+                let secret = field(
+                    ui,
+                    "pypsx-secret",
+                    tr!("Secret Key"),
+                    Some(crate::platform::credential_stored_hint()),
+                    "",
+                    &mut form.credentials.secret_key,
+                    true,
+                );
+                form.autosave.watch(&secret, true);
+            });
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 10.0;
+                if form.is_testing() {
+                    ui.add(LoadingIndicator::new().size(14.0));
+                } else if kit::sheet_button(ui, tr!("Test Connection"), false, form.can_save())
+                    .clicked()
+                {
+                    form.start_test(Some(ui.ctx()), |keys| {
+                        crate::service::pypsx_test_connection(&keys.key_id, &keys.secret_key)
+                    });
+                }
+                if form.is_saved && destructive_button(ui, tr!("Remove Keys")).clicked() {
+                    form.remove(store);
+                }
+            });
+        });
+        for status in form.statuses() {
+            ui.add_space(8.0);
+            status_message(ui, &status.text(), status.is_error);
+        }
+    });
+    // Both keys are needed, so nothing is saved until both are there.
+    form.save_if_due(ui.ctx(), store);
+    section(ui, tr!("Getting your keys"), None, |ui| {
+        card(ui, |ui| {
+            step_row(ui, 1, tr!("Create a PYPSX account and enable paper trading."));
+            step_row(
+                ui,
+                2,
+                tr!("Open the API keys section and generate a paper key pair."),
+            );
+            step_row(
+                ui,
+                3,
+                tr!("Copy both values here. PYPSX only shows the secret once."),
+            );
+            link(ui, tr!("Open PYPSX"), "https://pypsx.com");
         });
     });
 }

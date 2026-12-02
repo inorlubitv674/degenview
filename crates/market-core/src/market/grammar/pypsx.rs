@@ -1,0 +1,11 @@
+//! PYPSX's ids are Pakistan Stock Exchange tickers, `OGDC`, filed and requested in capitals.
+
+use super::SymbolGrammar;
+
+pub struct Grammar;
+
+impl SymbolGrammar for Grammar {
+    fn id(&self, symbol: &str) -> String {
+        symbol.to_uppercase()
+    }
+}
